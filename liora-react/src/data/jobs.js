@@ -14,7 +14,7 @@ const base = [
   { id: "q3", label: "Cover note", type: "long", req: true, help: "Tell us why you're a good fit." },
 ];
 export const JOBS = [
-  { id: "fullstack", title: "Full-Stack Developer", dept: "Engineering", loc: "Remote", type: "Full-time", desc: "Build web apps, SaaS products and mobile apps across the stack.", deadline: "2027-01-31", status: "open",
+  { id: "fullstack", title: "Full-Stack Developer", dept: "Engineering", loc: "Remote", type: "Full-time", desc: "Build web apps, SaaS products and mobile apps across the stack.", deadline: "2027-01-31", status: "hidden",
 
     salary: "unpaid (based on experience)", experience: "2+ years",
 
