@@ -27,7 +27,7 @@ export const JOBS = [
 
     perks: ["Remote work", "Flexible hours", "Work on real client products", "Fast growth in a young team"],
 
-    questions: [...base, { id: "q4", label: "Years of experience", type: "number" }, { id: "q5", label: "Skills", type: "long", }, { id: "q6", label: "Full Name", type: "long", }, { id: "q7", label: "Email Address", type: "Long" }, { id: "q8", label: "Current city", type: "long", }, { id: "q9", label: "college/university (if applicable)", type: "long", }, { id: "q10", label: "Why are you interested in joining Liora?", type: "long", }, { id: "q11", label: "Are you comfortable working in an unpaid role?", type: "long", }, { id: "q12", label: "What makes you a good fit for this role?", type: "long", }] },
+    questions: [...base, { id: "q4", label: "Years of experience", type: "number" }, { id: "q5", label: "Skills", type: "long", }, { id: "q6", label: "Full Name", type: "long", req: true }, { id: "q7", label: "Email Address", type: "Long", req: true }, { id: "q8", label: "Current city", type: "long",req: true }, { id: "q9", label: "college/university (if applicable)", type: "long",req: true }, { id: "q10", label: "Why are you interested in joining Liora?", type: "long", req: true }, { id: "q11", label: "Are you comfortable working in an unpaid role?", type: "long", req: true }, { id: "q12", label: "What makes you a good fit for this role?", type: "long", req: true }] },
 
 
 
