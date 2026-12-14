@@ -4,13 +4,16 @@ import { waLink } from "../lib/util.js";
 import { H2, Reveal } from "./Bits.jsx";
 import { useApp } from "../context.jsx";
 
+// Import the new file directly
+import companyLogo from "../assets/brandnewlogo.png";
+
 export function Navbar({ route }) {
   const [open, setOpen] = useState(false);
   return (
     <nav>
       <div className="wrap">
         <a className="logo" href="#home">
-          <img src="/Liora-logo.png?v=99" alt="LIORA logo" />
+          <img src={companyLogo} alt="LIORA logo" />
           LIORA
         </a>
         <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)}>☰</button>
@@ -59,7 +62,6 @@ export function Footer() {
   );
 }
 
-// WhatsApp button (message changes per page), back-to-top, scroll progress, cursor glow
 export function Floating({ route }) {
   const [top, setTop] = useState(false);
   useEffect(() => {
