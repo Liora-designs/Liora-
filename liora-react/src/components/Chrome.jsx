@@ -9,7 +9,7 @@ export function Navbar({ route }) {
   return (
     <nav>
       <div className="wrap">
-        <a className="logo" href="#home"><img src="/logo.png" alt="LIORA logo" />LIORA</a>
+        <a className="logo" href="#home"><img src="/Liora-logo.png" alt="LIORA logo" />LIORA</a>
         <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)}>☰</button>
         <div className={"links" + (open ? " on" : "")} onClick={() => setOpen(false)}>
           {SITE.nav.map(([id, label]) => (<a key={id} href={"#" + id} className={route === id ? "act" : ""}>{label}</a>))}
