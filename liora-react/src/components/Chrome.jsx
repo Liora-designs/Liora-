@@ -50,7 +50,7 @@ export function Footer() {
               <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".6" fill="#fff" /></svg></a>
             </div></div>
         </div>
-        <div className="cp">© {new Date().getFullYear()} Liora Designs -- All Rights Reserved</div>
+        <div className="cp"><a href="privacy.html" style={{ color: "#fff" }}>Privacy Policy &amp; Terms</a> · © {new Date().getFullYear()} Liora -- All Rights Reserved</div>
       </div>
     </footer>
   );
