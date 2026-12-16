@@ -101,6 +101,7 @@ export default function FormModal({ cfg, onClose }) {
         <div className="fq"><label>Full name *</label><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></div>
         <div className="fq"><label>Email *</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></div>
         {cfg.qs.map((q, i) => (<Field key={i} q={q} name={"q" + i} value={vals[i]} onChange={(v) => setVal(i, v)} />))}
+        <p style={{ fontSize: 12, color: "var(--mut)", margin: "0 0 12px" }}>By submitting, you agree to our <a href="privacy.html" target="_blank" rel="noopener noreferrer" style={{ color: "#fff" }}>Privacy Policy</a>.</p>
         <div style={{ display: "flex", gap: 10 }}>
           <button className="btn" type="button" disabled={sending} onClick={submit}>{sending ? "Sending…" : fb && fb.type === "err" && fb.mail ? "Try again" : "Submit"}</button>
           <button className="btn ghost" type="button" onClick={onClose}>Cancel</button>
