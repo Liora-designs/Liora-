@@ -6,60 +6,14 @@ import { JOBS, GENERAL_OPEN } from "../data/jobs.js";
 import { isClosed, deadlineText, hasDetails } from "../lib/util.js";
 import { useApp } from "../context.jsx";
 
-// New Social Media Internship
-const SOCIAL_MEDIA_JOB = {
-  id: "social-media-intern",
-  title: "Social Media Marketing Intern",
-  dept: "Marketing",
-  loc: "Remote",
-  type: "Part-time Internship",
-  desc: "Create engaging content, manage social media platforms and help grow Liora's online presence.",
-  deadline: "",
-  status: "open",
-
-  about:
-    "Liora Designs is looking for creative and enthusiastic individuals to help build and grow our brand across social media. Gain hands-on experience in digital marketing, content creation and brand development while working with a growing startup.",
-
-  salary: "To be discussed",
-  experience: "Fresher friendly – No prior experience required",
-
-  responsibilities: [
-    "Manage Liora's Instagram, LinkedIn and other social media platforms.",
-    "Create engaging posts, reels, stories and promotional content.",
-    "Research social media trends and develop creative content ideas.",
-    "Plan and maintain a consistent content calendar.",
-    "Write engaging captions and promotional copy.",
-    "Monitor engagement, reach and follower growth.",
-    "Help generate leads and promote Liora's services through social media campaigns."
-  ],
-
-  requirements: [
-    "Interest in social media marketing and content creation.",
-    "Good understanding of Instagram and other social media platforms.",
-    "Basic knowledge of Canva or video editing tools.",
-    "Creative thinking and good communication skills.",
-    "Self-motivated, responsible and willing to learn.",
-    "Students and freshers are encouraged to apply."
-  ],
-
-  perks: [
-    "Work with a growing digital startup.",
-    "Flexible remote working arrangements.",
-    "Hands-on experience in digital marketing and branding.",
-    "Opportunity to build a professional portfolio.",
-    "Certificate and letter of recommendation based on performance.",
-    "Opportunity for future roles within Liora."
-  ]
-};
-
 function JobDetails({ j }) {
   const List = ({ title, items }) =>
     items && items.length ? (
       <>
         <h4>{title}</h4>
         <ul>
-          {items.map((x) => (
-            <li key={x}>{x}</li>
+          {items.map((x, i) => (
+            <li key={`${title}-${i}`}>{x}</li>
           ))}
         </ul>
       </>
@@ -90,15 +44,12 @@ export default function Careers() {
   const [q, setQ] = useState("");
   const [openId, setOpenId] = useState(null);
 
-  // Add the new job without modifying the original jobs.js file.
-  const allJobs = [
-    ...JOBS.filter((j) => j.id !== SOCIAL_MEDIA_JOB.id),
-    SOCIAL_MEDIA_JOB
+  const visible = JOBS.filter((j) => j.status !== "hidden");
+
+  const depts = [
+    "All",
+    ...new Set(visible.map((j) => j.dept))
   ];
-
-  const visible = allJobs.filter((j) => j.status !== "hidden");
-
-  const depts = ["All", ...new Set(visible.map((j) => j.dept))];
 
   const list = useMemo(
     () =>
@@ -106,7 +57,8 @@ export default function Careers() {
         .filter(
           (j) =>
             (dept === "All" || j.dept === dept) &&
-            (!q ||
+            (
+              !q ||
               (
                 j.title +
                 j.desc +
@@ -115,9 +67,12 @@ export default function Careers() {
                 j.type
               )
                 .toLowerCase()
-                .includes(q.toLowerCase()))
+                .includes(q.toLowerCase())
+            )
         )
-        .sort((a, b) => isClosed(a) - isClosed(b)),
+        .sort(
+          (a, b) => Number(isClosed(a)) - Number(isClosed(b))
+        ),
     [dept, q]
   );
 
@@ -175,6 +130,7 @@ export default function Careers() {
                 </div>
 
                 <div className="act">
+
                   {hasDetails(j) && (
                     <button
                       className="jshare"
@@ -209,6 +165,7 @@ export default function Careers() {
                       Apply
                     </button>
                   )}
+
                 </div>
 
                 {openId === j.id && (
@@ -227,7 +184,12 @@ export default function Careers() {
           )}
 
           {GENERAL_OPEN && (
-            <div style={{ textAlign: "center", marginTop: 22 }}>
+            <div
+              style={{
+                textAlign: "center",
+                marginTop: 22
+              }}
+            >
               <button
                 className="btn ghost"
                 onClick={() => openForm("general")}
